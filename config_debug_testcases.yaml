@@ -1,0 +1,29 @@
+# Prompt Accelerator - one-case diagnostic for the test-case task.
+# Now points at the fixed v2 prompt to confirm it produces valid JSON.
+# Runs only the v2 test-case prompt, 1 case, 1 model, saves the raw output.
+# About 2 CPU calls, 1 to 2 minutes.
+
+ollama_url: http://localhost:11434
+
+models:
+  - name: llama3.1:8b
+    provider: ollama
+
+judge:
+  name: llama3.1:8b
+  provider: ollama
+
+runs_per_case: 1
+max_cases_per_task: 1
+save_raw: true
+
+num_gpu: 0
+request_timeout: 600
+
+output: results/results_debug_testcases_v2.csv
+
+tasks:
+  - name: req_to_testcases_v2
+    prompt: prompts/req_to_testcases_v2.txt
+    data: data/reference_testcases.jsonl
+    check: testcases

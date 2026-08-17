@@ -1,0 +1,2 @@
+task,model,case_id,latency_s,det_pass_rate,judge_mean,judge_spread,valid_json,is_nonempty_array,min_count_met,required_keys,has_edge_case,covers_required_sections,has_detail_section,nonempty_bodies,severity_in_enum,priority_in_enum
+req_to_testcases,llama3.1:8b,R01,87.29,0.0,4,0.0,False,False,False,False,False,,,,,

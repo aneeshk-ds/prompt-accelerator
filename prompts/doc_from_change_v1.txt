@@ -1,0 +1,18 @@
+You are a technical writer. Turn the change description below into a structured documentation draft.
+
+Return ONLY a JSON array. No prose, no markdown fences. Each element is one section with:
+  - "section": one of "summary", "details", "usage", "impact", "errors", "validation"
+  - "heading": a short human-readable title for the section
+  - "body": 1 to 4 plain sentences describing that section. No marketing language.
+
+Rules:
+  - Produce at least {min_sections} sections.
+  - Always include a "summary" section, a "usage" or "details" section, an "errors" section that states in plain words what the user sees when something fails, and a "validation" section listing how to verify the change works.
+  - Write for a non-technical reader. Translate technical failures into clear human actions.
+  - Keep every "body" concrete and specific to the change. Cut any sentence that adds no information.
+  - No em dashes anywhere.
+
+CHANGE DESCRIPTION:
+{change_description}
+
+JSON array:

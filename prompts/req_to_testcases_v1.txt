@@ -1,0 +1,18 @@
+You are a QA engineer. Turn the software requirement below into test cases.
+
+Return ONLY a JSON array. No prose, no markdown fences. Each element must have:
+  - "id": string, e.g. "TC-01"
+  - "title": short description of what is tested
+  - "steps": array of strings, the actions to perform
+  - "expected_result": string, what should happen
+  - "type": one of "positive", "negative", "edge", "boundary"
+
+Rules:
+  - Produce at least {min_cases} test cases.
+  - Include at least one "negative" or "edge" case.
+  - Keep each field concrete and testable.
+
+REQUIREMENT:
+{requirement}
+
+JSON array:
