@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Accelerator</title>
+<style>
+  :root{
+    --bg:#07070f; --panel:#0d0d17; --panel2:#111120; --accent:#00e5a0;
+    --text:#ffffff; --muted:#9a9aa7; --line:#1e1e2a; --fail:#ff5c6c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);line-height:1.55;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--line);padding:16px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{font-weight:700;font-size:16px;letter-spacing:.2px}
+  .brand span{color:var(--accent)}
+  .nav a{color:var(--muted);margin-left:18px;font-size:14px}
+  .hero{padding:56px 0 24px}
+  .kicker{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:600}
+  h1{font-size:34px;line-height:1.2;margin:12px 0 10px;font-weight:700}
+  .lede{color:#c7c7d4;font-size:17px;max-width:680px}
+  .chips{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 6px}
+  .chip{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:150px}
+  .chip .n{font-size:24px;font-weight:700;color:var(--accent)}
+  .chip .l{font-size:12px;color:var(--muted);margin-top:2px}
+  section{padding:34px 0;border-top:1px solid var(--line)}
+  h2{font-size:22px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:border-color .15s}
+  .card.sel{border-color:var(--accent)}
+  .card h3{margin:0 0 4px;font-size:15px}
+  .card .tag{font-size:12px;color:var(--muted)}
+  .scorebar{display:flex;gap:18px;margin:12px 0 2px}
+  .scorebar .big{font-size:22px;font-weight:700}
+  .pass{color:var(--accent)} .failc{color:var(--fail)}
+  .checks{list-style:none;padding:0;margin:14px 0 0;font-size:14px}
+  .checks li{display:flex;align-items:center;gap:8px;padding:3px 0}
+  .mark{width:18px;height:18px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:0 0 auto}
+  .mark.ok{background:rgba(0,229,160,.15);color:var(--accent)}
+  .mark.no{background:rgba(255,92,108,.15);color:var(--fail)}
+  pre{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#d7d7e2;max-height:320px}
+  .note{color:var(--muted);font-size:13px;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;cursor:pointer;user-select:none}
+  td.n{color:var(--accent);font-variant-numeric:tabular-nums}
+  select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px}
+  .filters{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .barrow{display:flex;align-items:center;gap:12px;margin:10px 0}
+  .barrow .name{width:120px;font-size:14px}
+  .track{flex:1;background:var(--panel2);border-radius:8px;height:26px;position:relative;overflow:hidden}
+  .fill{height:100%;background:linear-gradient(90deg,#00e5a0,#00b47e);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;font-size:12px;color:#04120c;font-weight:700}
+  footer{border-top:1px solid var(--line);padding:26px 0 50px;color:var(--muted);font-size:13.5px}
+  .pill{display:inline-block;background:rgba(0,229,160,.12);color:var(--accent);border:1px solid rgba(0,229,160,.3);
+    border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Prompt <span>Accelerator</span></div>
+  <nav class="nav">
+    <a href="https://github.com/aneeshk-ds/prompt-accelerator" target="_blank" rel="noopener">Code</a>
+    <a href="https://aneeshk-ds.github.io" target="_blank" rel="noopener">Portfolio</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Prompt engineering, measured</div>
+    <h1>A prompt library that scores its own output, on free local models.</h1>
+    <p class="lede">A plain-English software requirement goes in. Structured output comes out. Then every output is graded two ways, by strict code checks and by a second AI, so quality is a number, not a feeling. 44 cases, two 8B models, 0.00 in cost.</p>
+    <div class="chips">
+      <div class="chip"><div class="n">0 to 100%</div><div class="l">valid JSON, after one prompt fix</div></div>
+      <div class="chip"><div class="n">43 / 44</div><div class="l">outputs the AI judge scored a 4</div></div>
+      <div class="chip"><div class="n">38%</div><div class="l">faster model, same quality</div></div>
+      <div class="chip"><div class="n">0.00</div><div class="l">cost, fully local</div></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>The prompt was the problem. The harness proved it.</h2>
+    <p class="sub">Same model, same requirement, only the prompt changed. Click a version to see the exact output it produced and how the checks scored it.</p>
+    <div class="cards">
+      <div class="card" id="cardV1" onclick="selectVer('v1')">
+        <h3>Version 1 prompt</h3>
+        <div class="tag">Asked for JSON, the model wrote Markdown.</div>
+        <div class="scorebar">
+          <div><div class="big failc" id="v1det">0 / 5</div><div class="l" style="color:var(--muted);font-size:12px">code checks</div></div>
+          <div><div class="big" id="v1judge">4 / 5</div><div class="l" style="color:var(--muted);font-size:12px">AI judge</div></div>
+        </div>
+      </div>
+      <div class="card sel" id="cardV2" onclick="selectVer('v2')">
+        <h3>Version 2 prompt</h3>
+        <div class="tag">Firm format rule plus a worked example.</div>
+        <div class="scorebar">
+          <div><div class="big pass" id="v2det">5 / 5</div><div class="l" style="color:var(--muted);font-size:12px">code checks</div></div>
+          <div><div class="big" id="v2judge">4 / 5</div><div class="l" style="color:var(--muted);font-size:12px">AI judge</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <ul class="checks" id="checkList"></ul>
+      <pre id="rawOut"></pre>
+      <p class="note" id="verNote"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>The AI judge barely knew the difference.</h2>
+    <p class="sub">This is the finding that matters before anyone wires an AI grader into a pipeline.</p>
+    <p style="max-width:720px">Across all 44 cases, the local judge gave 43 of them a 4 out of 5, and one a 3.67. It handed the same 4 to the broken version 1 output above, the one that failed every code check. A grader that returns a 4 for almost everything is not measuring. The deterministic checks, the boring ones, did the real work. <span class="pill">run both, not one</span></p>
+  </section>
+
+  <section>
+    <h2>Two models tied on quality, so speed decided.</h2>
+    <p class="sub">Averaged across 22 cases each. Bars show average time per case, lower is better.</p>
+    <div id="bars"></div>
+    <div style="margin-top:16px;overflow:auto">
+      <table id="modelTable"><thead><tr><th>Model</th><th>Cases</th><th>Deterministic pass</th><th>Judge avg</th><th>Avg latency</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Every case, every score.</h2>
+    <p class="sub">The full run, straight from the results file. Filter by model and task.</p>
+    <div class="filters">
+      <select id="fModel"></select>
+      <select id="fTask"></select>
+    </div>
+    <div style="overflow:auto">
+      <table id="resTable">
+        <thead><tr>
+          <th data-k="task">Task</th><th data-k="model">Model</th><th data-k="case_id">Case</th>
+          <th data-k="det_pass_rate">Det pass</th><th data-k="judge_mean">Judge</th><th data-k="latency_s">Latency (s)</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<footer><div class="wrap">
+  Runs entirely on local open-weight models (llama3.1:8b, qwen2.5:7b) at 0.00 cost. No API key, no data leaves the machine.<br>
+  Code and full results: <a href="https://github.com/aneeshk-ds/prompt-accelerator" target="_blank" rel="noopener">github.com/aneeshk-ds/prompt-accelerator</a> &nbsp;|&nbsp; Built by Aneesh Kumar &nbsp;|&nbsp; <a href="https://aneeshk-ds.github.io" target="_blank" rel="noopener">Portfolio</a>
+</div></footer>
+
+<script>
+// Auto-generated from results_v2.csv and the recorded raw outputs. Do not edit by hand.
+window.RESULTS = [{"task": "req_to_testcases_v2", "model": "llama3.1:8b", "case_id": "R01", "latency_s": 60.11, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "llama3.1:8b", "case_id": "R02", "latency_s": 63.81, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "llama3.1:8b", "case_id": "R03", "latency_s": 55.4, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "llama3.1:8b", "case_id": "R04", "latency_s": 61.83, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "llama3.1:8b", "case_id": "R05", "latency_s": 78.98, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "llama3.1:8b", "case_id": "R06", "latency_s": 85.01, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "llama3.1:8b", "case_id": "R07", "latency_s": 69.95, "det_pass_rate": 0.4, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "llama3.1:8b", "case_id": "R08", "latency_s": 88.33, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "llama3.1:8b", "case_id": "R09", "latency_s": 85.17, "det_pass_rate": 1.0, "judge_mean": 3.67, "judge_spread": 0.47}, {"task": "req_to_testcases_v2", "model": "llama3.1:8b", "case_id": "R10", "latency_s": 143.83, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "llama3.1:8b", "case_id": "D01", "latency_s": 72.62, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "llama3.1:8b", "case_id": "D02", "latency_s": 58.78, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "llama3.1:8b", "case_id": "D03", "latency_s": 56.24, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "llama3.1:8b", "case_id": "D04", "latency_s": 62.15, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "llama3.1:8b", "case_id": "D05", "latency_s": 62.8, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "llama3.1:8b", "case_id": "D06", "latency_s": 81.47, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "llama3.1:8b", "case_id": "T01", "latency_s": 30.27, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "llama3.1:8b", "case_id": "T02", "latency_s": 26.7, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "llama3.1:8b", "case_id": "T03", "latency_s": 21.94, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "llama3.1:8b", "case_id": "T04", "latency_s": 23.06, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "llama3.1:8b", "case_id": "T05", "latency_s": 24.1, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "llama3.1:8b", "case_id": "T06", "latency_s": 23.44, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "qwen2.5:7b", "case_id": "R01", "latency_s": 59.1, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "qwen2.5:7b", "case_id": "R02", "latency_s": 44.3, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "qwen2.5:7b", "case_id": "R03", "latency_s": 35.84, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "qwen2.5:7b", "case_id": "R04", "latency_s": 36.11, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "qwen2.5:7b", "case_id": "R05", "latency_s": 42.85, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "qwen2.5:7b", "case_id": "R06", "latency_s": 51.89, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "qwen2.5:7b", "case_id": "R07", "latency_s": 39.41, "det_pass_rate": 0.8, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "qwen2.5:7b", "case_id": "R08", "latency_s": 50.98, "det_pass_rate": 0.6, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "qwen2.5:7b", "case_id": "R09", "latency_s": 45.72, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "req_to_testcases_v2", "model": "qwen2.5:7b", "case_id": "R10", "latency_s": 48.56, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "qwen2.5:7b", "case_id": "D01", "latency_s": 41.49, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "qwen2.5:7b", "case_id": "D02", "latency_s": 39.86, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "qwen2.5:7b", "case_id": "D03", "latency_s": 34.83, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "qwen2.5:7b", "case_id": "D04", "latency_s": 31.19, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "qwen2.5:7b", "case_id": "D05", "latency_s": 36.42, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "doc_from_change", "model": "qwen2.5:7b", "case_id": "D06", "latency_s": 42.55, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "qwen2.5:7b", "case_id": "T01", "latency_s": 26.46, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "qwen2.5:7b", "case_id": "T02", "latency_s": 24.36, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "qwen2.5:7b", "case_id": "T03", "latency_s": 23.28, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "qwen2.5:7b", "case_id": "T04", "latency_s": 22.03, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "qwen2.5:7b", "case_id": "T05", "latency_s": 26.66, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}, {"task": "defect_triage", "model": "qwen2.5:7b", "case_id": "T06", "latency_s": 26.81, "det_pass_rate": 1.0, "judge_mean": 4.0, "judge_spread": 0.0}];
+window.V1_OUTPUT = "Here are four test cases that cover different scenarios:\n\n**Test Case 1: Positive Login**\n\n* id: \"TC-01\"\n* title: \"Login with valid credentials\"\n* steps:\n\t+ Open the login form\n\t+ Enter a valid email address (\"test@example.com\")\n\t+ Enter a valid password (\"password123\")\n\t+ Click the login button\n* expected_result: The user is signed in successfully\n* type: positive\n\n**Test Case 2: Negative Login (Invalid Email)**\n\n* id: \"TC-02\"\n* title: \"Login with invalid email address\"\n* steps:\n\t+ Open the login form\n\t+ Enter an invalid email address (\"notanemail\")\n\t+ Enter a valid password (\"password123\")\n\t+ Click the login button\n* expected_result: An error message is displayed without revealing which field was incorrect\n* type: negative\n\n**Test Case 3: Edge Case (Blank Password)**\n\n* id: \"TC-03\"\n* title: \"Login with blank password\"\n* steps:\n\t+ Open the login form\n\t+ Enter a valid email address (\"test@example.com\")\n\t+ Leave the password field blank\n\t+ Click the login button\n* expected_result: An error message is displayed without revealing which field was incorrect\n* type: edge\n\n**Test Case 4: Negative Login (Invalid Password)**\n\n* id: \"TC-04\"\n* title: \"Login with invalid password\"\n* steps:\n\t+ Open the login form\n\t+ Enter a valid email address (\"test@example.com\")\n\t+ Enter an invalid password (\"wrongpassword\")\n\t+ Click the login button\n* expected_result: An error message is displayed without revealing which field was incorrect\n* type: negative";
+window.V2_OUTPUT = "[{\"id\": \"TC-01\", \"title\": \"Valid submission\", \"steps\": [\"Open the login form\", \"Enter valid email and password\", \"Submit\"], \"expected_result\": \"The user is signed in successfully\", \"type\": \"positive\"}, \n {\"id\": \"TC-02\", \"title\": \"Invalid email\", \"steps\": [\"Open the login form\", \"Enter invalid email, valid password\", \"Submit\"], \"expected_result\": \"An error is shown without revealing field issues\", \"type\": \"negative\"}, \n {\"id\": \"TC-03\", \"title\": \"Empty password\", \"steps\": [\"Open the login form\", \"Enter valid email, empty password\", \"Submit\"], \"expected_result\": \"An error is shown without revealing field issues\", \"type\": \"edge\"}, \n {\"id\": \"TC-04\", \"title\": \"Boundary case - Email max length\", \"steps\": [\"Open the login form\", \"Enter email at maximum allowed length\", \"Submit\"], \"expected_result\": \"The user can sign in successfully\", \"type\": \"boundary\"}]";
+
+</script>
+<script>
+  var CHECK_LABELS = ["valid JSON array","nonempty array","at least 4 cases","all required keys","has a negative or edge case"];
+  function selectVer(v){
+    document.getElementById('cardV1').classList.toggle('sel', v==='v1');
+    document.getElementById('cardV2').classList.toggle('sel', v==='v2');
+    var pass = (v==='v2');
+    var ul = document.getElementById('checkList'); ul.innerHTML='';
+    CHECK_LABELS.forEach(function(lbl){
+      var li=document.createElement('li');
+      li.innerHTML = '<span class="mark '+(pass?'ok':'no')+'">'+(pass?'✓':'✗')+'</span>'+lbl;
+      ul.appendChild(li);
+    });
+    document.getElementById('rawOut').textContent = (v==='v1'? (window.V1_OUTPUT||'') : (window.V2_OUTPUT||''));
+    document.getElementById('verNote').textContent = pass
+      ? 'Version 2 output, a clean JSON array. All five code checks pass. Judge score 4.'
+      : 'Version 1 output, Markdown with no JSON at all. All five code checks fail. Judge score 4, the same as the working version.';
+  }
+
+  function avg(a){ a=a.filter(function(x){return x!=null;}); return a.length? a.reduce(function(s,x){return s+x;},0)/a.length : null; }
+  function round(x,d){ if(x==null) return '-'; var m=Math.pow(10,d||2); return Math.round(x*m)/m; }
+
+  var R = window.RESULTS||[];
+  var models = Array.from(new Set(R.map(function(r){return r.model;}))).sort();
+  var tasks = Array.from(new Set(R.map(function(r){return r.task;}))).sort();
+
+  // model comparison
+  var agg = models.map(function(m){
+    var rs = R.filter(function(r){return r.model===m;});
+    return {model:m, cases:rs.length,
+      det:avg(rs.map(function(r){return r.det_pass_rate;})),
+      judge:avg(rs.map(function(r){return r.judge_mean;})),
+      lat:avg(rs.map(function(r){return r.latency_s;}))};
+  });
+  var maxLat = Math.max.apply(null, agg.map(function(a){return a.lat||0;}));
+  var bars = document.getElementById('bars');
+  agg.forEach(function(a){
+    var pct = maxLat? Math.max(12,(a.lat/maxLat)*100) : 0;
+    var row=document.createElement('div'); row.className='barrow';
+    row.innerHTML='<div class="name">'+a.model+'</div><div class="track"><div class="fill" style="width:'+pct+'%">'+round(a.lat,1)+'s</div></div>';
+    bars.appendChild(row);
+  });
+  var mtb = document.querySelector('#modelTable tbody');
+  agg.forEach(function(a){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+a.model+'</td><td class="n">'+a.cases+'</td><td class="n">'+round(a.det,2)+'</td><td class="n">'+round(a.judge,2)+'</td><td class="n">'+round(a.lat,1)+'s</td>';
+    mtb.appendChild(tr);
+  });
+
+  // results explorer
+  var fModel=document.getElementById('fModel'), fTask=document.getElementById('fTask');
+  fModel.innerHTML='<option value="">All models</option>'+models.map(function(m){return '<option>'+m+'</option>';}).join('');
+  fTask.innerHTML='<option value="">All tasks</option>'+tasks.map(function(t){return '<option>'+t+'</option>';}).join('');
+  function renderRes(){
+    var mv=fModel.value, tv=fTask.value;
+    var tb=document.querySelector('#resTable tbody'); tb.innerHTML='';
+    R.filter(function(r){return (!mv||r.model===mv)&&(!tv||r.task===tv);}).forEach(function(r){
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+r.task+'</td><td>'+r.model+'</td><td>'+r.case_id+'</td>'
+        +'<td class="n">'+round(r.det_pass_rate,2)+'</td><td class="n">'+round(r.judge_mean,2)+'</td><td class="n">'+round(r.latency_s,1)+'</td>';
+      tb.appendChild(tr);
+    });
+  }
+  fModel.onchange=renderRes; fTask.onchange=renderRes;
+
+  selectVer('v2');
+  renderRes();
+</script>
+</body>
+</html>
